@@ -1,0 +1,55 @@
+<mvc:View
+    controllerName="materialproject.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+<Page title="Login">
+
+    <content>
+
+        <!-- 🔥 CENTER CONTAINER -->
+        <FlexBox 
+            height="100%" 
+            alignItems="Center" 
+            justifyContent="Center">
+
+            <!-- 🔲 LOGIN CARD -->
+            <VBox 
+                width="300px"
+                class="sapUiSmallMargin sapUiContentPadding sapUiResponsiveMargin"
+                style="border:1px solid #ccc; border-radius:10px; background:#fff;">
+
+                <Title text="Login" level="H2" textAlign="Center"/>
+
+                <!-- Username -->
+                <Label text="Username"/>
+                <Input 
+                    value="{login>/username}"
+                    maxLength="10"
+                    valueState="{login>/usernameState}"
+                    valueStateText="{login>/usernameText}"
+                    placeholder="Only alphabets"/>
+
+                <!-- Password -->
+                <Label text="Password"/>
+                <Input 
+                    value="{login>/password}"
+                    type="Password"
+                    valueState="{login>/passwordState}"
+                    valueStateText="{login>/passwordText}"
+                    placeholder="Min 8 characters"/>
+
+                <Button 
+                    text="Login" 
+                    press="onLogin" 
+                    class="sapUiSmallMarginTop"
+                    type="Emphasized"/>
+
+            </VBox>
+
+        </FlexBox>
+
+    </content>
+
+</Page>
+</mvc:View>

@@ -1,0 +1,71 @@
+<mvc:View
+    controllerName="materialproject.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f">
+
+<f:FlexibleColumnLayout id="fcl" layout="OneColumn">
+
+    <!-- LEFT (TABLE) -->
+    <f:beginColumnPages>
+        <Page title="Material Data">
+
+            <!-- ❌ REMOVE itemPress here -->
+            <Table items="{/MaterialdataSet}">
+
+                <columns>
+                    <Column><Text text="Matnr"/></Column>
+                    <Column><Text text="Mtart"/></Column>
+                    <Column><Text text="Mbrsh"/></Column>
+                    <Column><Text text="Matkl"/></Column>
+                </columns>
+
+                <items>
+                    <!-- ✅ ADD press HERE -->
+                    <ColumnListItem type="Active" press="onItemPress">
+                        <cells>
+                            <Text text="{Matnr}"/>
+                            <Text text="{Mtart}"/>
+                            <Text text="{Mbrsh}"/>
+                            <Text text="{Matkl}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </Page>
+    </f:beginColumnPages>
+
+    <!-- RIGHT (DETAILS) -->
+    <f:midColumnPages>
+        <Page title="Material Details">
+
+            <content>
+                <VBox class="sapUiSmallMargin">
+
+                    <Label text="Material Number"/>
+                    <Input value="{selected>/Matnr}" editable="false"/>
+
+                    <Label text="Material Type"/>
+                    <Input value="{selected>/Mtart}" editable="{editMode>/edit}"/>
+
+                    <Label text="Industry"/>
+                    <Input value="{selected>/Mbrsh}" editable="{editMode>/edit}"/>
+
+                    <Label text="Material Group"/>
+                    <Input value="{selected>/Matkl}" editable="{editMode>/edit}"/>
+
+                    <HBox class="sapUiSmallMarginTop">
+                        <Button text="Edit" press="onEdit"/>
+                        <Button text="Save" press="onSave"/>
+                    </HBox>
+
+                </VBox>
+            </content>
+
+        </Page>
+    </f:midColumnPages>
+
+</f:FlexibleColumnLayout>
+</mvc:View>
